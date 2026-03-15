@@ -12,7 +12,7 @@ export function Footer() {
         </div>
         
         <p className="text-sm text-muted-foreground text-center md:text-left">
-          &copy; 2026 Toko Hardbox Saya. All rights reserved.
+          &copy; 2026 Hidirabox. All rights reserved.
         </p>
       </div>
     </footer>
