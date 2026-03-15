@@ -13,8 +13,8 @@ export default function Home() {
       <main>
         <Hero />
         <ProductGrid />
-        <Features />
         <OrderForm />
+        <Features />
       </main>
 
       <Footer />
