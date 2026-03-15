@@ -1,0 +1,22 @@
+packages:
+  "framer-motion": "For premium smooth reveal animations and micro-interactions"
+  "lucide-react": "For UI icons like checkmarks, arrows, and contact symbols"
+
+images:
+  - path: "artifacts/hardbox-gallery/public/images/hero-bg.png"
+    description: "Abstract luxury background, dark charcoal and deep navy with elegant glowing gold lines and soft light leaks, premium sophisticated aesthetic, depth of field"
+    aspect_ratio: "16:9"
+  - path: "artifacts/hardbox-gallery/public/images/box-black.png"
+    description: "Premium matte black rigid gift box slightly open, elegant dramatic studio lighting, dark moody background, luxurious packaging design, highly detailed"
+    aspect_ratio: "4:3"
+  - path: "artifacts/hardbox-gallery/public/images/box-marble.png"
+    description: "Luxurious rigid gift box with white and soft light purple marble texture, shiny gold foil stamped accents, resting on an elegant surface, premium packaging"
+    aspect_ratio: "4:3"
+  - path: "artifacts/hardbox-gallery/public/images/box-gold.png"
+    description: "Custom luxury gift box in warm rich gold and subtle yellow tones, elegant satin ribbon, premium soft lighting, sophisticated packaging, high end"
+    aspect_ratio: "4:3"
+
+notes:
+  - "This is a static gallery site with no backend API needed."
+  - "Using framer-motion for high-end feel."
+  - "WhatsApp links route directly to wa.me with pre-filled messages."
