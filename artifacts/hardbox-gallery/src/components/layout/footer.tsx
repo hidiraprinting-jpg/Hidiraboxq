@@ -7,7 +7,7 @@ export function Footer() {
         <div className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity">
           <Package className="w-5 h-5 text-primary" />
           <span className="font-display font-medium text-lg tracking-wide text-foreground">
-            Hardbox <span className="text-primary italic font-normal">Premium</span>
+            Hidirabox
           </span>
         </div>
         

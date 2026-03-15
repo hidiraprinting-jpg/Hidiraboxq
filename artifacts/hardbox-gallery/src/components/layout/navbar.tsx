@@ -18,7 +18,7 @@ export function Navbar() {
               <Package className="w-5 h-5 text-primary" />
             </div>
             <span className="font-display font-bold text-xl tracking-wide text-foreground">
-              Hardbox <span className="text-primary italic font-normal">Premium</span>
+              Hidirabox
             </span>
           </div>
 
