@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ProductCard, type ProductProps } from "../ui/product-card";
+import { CustomGiftCard } from "../ui/custom-gift-card";
 
 const products: ProductProps[] = [
   {
@@ -20,23 +21,22 @@ const products: ProductProps[] = [
     imageSrc: `${import.meta.env.BASE_URL}images/box-marble.png`,
     waText: "Halo, saya mau pesan Hardbox Marble",
   },
-  {
-    id: "custom-box",
-    title: "Custom Gift Box",
-    price: "Mulai Rp 30.000",
-    description: "Wujudkan identitas brand Anda dengan kotak kustom sepenuhnya. Sesuaikan warna, ukuran, dan penempatan logo perusahaan.",
-    features: ["Bisa cetak logo (Hotprint/Emboss)", "Ukuran sesuai permintaan", "Pilihan bahan bervariasi"],
-    imageSrc: `${import.meta.env.BASE_URL}images/box-gold.png`,
-    waText: "Halo, saya mau tanya Custom Box",
-  }
 ];
+
+const customBox = {
+  title: "Custom Gift Box",
+  price: "Mulai Rp 30.000",
+  description: "Wujudkan identitas brand Anda dengan kotak kustom sepenuhnya. Sesuaikan warna, ukuran, dan penempatan logo perusahaan.",
+  features: ["Bisa cetak logo (Hotprint/Emboss)", "Ukuran sesuai permintaan", "Pilihan bahan bervariasi"],
+  imageSrc: `${import.meta.env.BASE_URL}images/box-gold.png`,
+};
 
 export function ProductGrid() {
   return (
     <section id="products" className="py-24 relative bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -44,7 +44,7 @@ export function ProductGrid() {
           >
             Koleksi <span className="text-primary italic">Unggulan</span>
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -55,7 +55,8 @@ export function ProductGrid() {
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Top two cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           {products.map((product, index) => (
             <motion.div
               key={product.id}
@@ -68,6 +69,9 @@ export function ProductGrid() {
             </motion.div>
           ))}
         </div>
+
+        {/* Custom Gift Box with integrated order form */}
+        <CustomGiftCard {...customBox} />
       </div>
     </section>
   );
