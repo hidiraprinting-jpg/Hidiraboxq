@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Package } from "lucide-react";
 import { Link } from "wouter";
 
 export function Navbar() {
@@ -13,9 +12,14 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <div className="flex-shrink-0 flex items-center gap-3 cursor-pointer group">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 transition-colors duration-300">
-              <Package className="w-5 h-5 text-primary" />
+          <div className="flex-shrink-0 flex items-center gap-2.5 cursor-pointer group">
+            <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 ring-1 ring-white/10 group-hover:ring-white/25 transition-all duration-300">
+              <img
+                src={`${import.meta.env.BASE_URL}images/logo-hidirabox.png`}
+                alt="Hidirabox"
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                draggable={false}
+              />
             </div>
             <span className="font-display font-bold text-xl tracking-wide text-foreground">
               Hidirabox

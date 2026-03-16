@@ -1,4 +1,3 @@
-import { Package } from "lucide-react";
 
 const paymentMethods = [
   {
@@ -85,8 +84,15 @@ export function Footer() {
 
       {/* Copyright row */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity">
-          <Package className="w-5 h-5 text-primary" />
+        <div className="flex items-center gap-2.5 opacity-80 hover:opacity-100 transition-opacity">
+          <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-white/10">
+            <img
+              src={`${import.meta.env.BASE_URL}images/logo-hidirabox.png`}
+              alt="Hidirabox"
+              className="w-full h-full object-cover"
+              draggable={false}
+            />
+          </div>
           <span className="font-display font-medium text-lg tracking-wide text-foreground">
             Hidirabox
           </span>
