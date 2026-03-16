@@ -15,12 +15,13 @@ export default function Home() {
       <PromoPopup />
       <Navbar />
 
-      <div className="pt-20 sticky top-20 z-40 bg-background/80 backdrop-blur-md border-b border-white/5">
-        <SearchBar value={searchQuery} onChange={setSearchQuery} />
-      </div>
-
       <main>
         <Hero />
+
+        <div className="mt-10 mb-8">
+          <SearchBar value={searchQuery} onChange={setSearchQuery} />
+        </div>
+
         <ProductGrid searchQuery={searchQuery} />
         <Features />
       </main>
