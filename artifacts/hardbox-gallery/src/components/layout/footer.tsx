@@ -1,50 +1,82 @@
 import { Package } from "lucide-react";
 
-const paymentLogos = [
+const paymentMethods = [
   {
     id: "bca",
-    src: `images/logo-bca.png`,
-    alt: "BCA - Bank Central Asia",
-    height: 28,
+    name: "BCA",
+    accent: "#4B9FE1",
+    dot: "#0055A7",
+    sub: "Bank Central Asia",
   },
   {
     id: "bri",
-    src: `images/logo-bri.png`,
-    alt: "BRI - Bank Rakyat Indonesia",
-    height: 28,
+    name: "BRI",
+    accent: "#5BA8E5",
+    dot: "#00529C",
+    sub: "Bank Rakyat Indonesia",
   },
   {
     id: "qris",
-    src: `images/logo-qris.png`,
-    alt: "QRIS",
-    height: 28,
+    name: "QRIS",
+    accent: "#ffffff",
+    dot: null,
+    sub: "Scan & Pay",
+    isQris: true,
   },
 ];
 
-export function Footer() {
-  const base = import.meta.env.BASE_URL;
+function QrisStripes() {
+  const colors = ["#E63946", "#F4A261", "#2A9D8F", "#264653"];
+  return (
+    <div className="flex flex-col gap-[2.5px] shrink-0">
+      {colors.map((c) => (
+        <div key={c} style={{ width: 5, height: 4, borderRadius: 1, background: c }} />
+      ))}
+    </div>
+  );
+}
 
+export function Footer() {
   return (
     <footer className="bg-black border-t border-white/5 mt-24">
       {/* Payment Methods */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-b border-white/5">
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <p className="text-xs text-muted-foreground whitespace-nowrap shrink-0">
-            Menerima pembayaran via:
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 border-b border-white/5">
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-xs tracking-widest uppercase text-white/30 font-medium">
+            Menerima pembayaran via
           </p>
-          <div className="flex items-center gap-5 flex-wrap justify-center">
-            {paymentLogos.map(({ id, src, alt, height }) => (
+          <div className="flex items-center gap-3 flex-wrap justify-center">
+            {paymentMethods.map(({ id, name, accent, sub, isQris }) => (
               <div
                 key={id}
-                className="opacity-60 hover:opacity-100 transition-opacity duration-200"
+                title={sub}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-200 cursor-default"
+                style={{
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLDivElement).style.background = "rgba(255,255,255,0.08)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.15)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLDivElement).style.background = "rgba(255,255,255,0.04)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.08)";
+                }}
               >
-                <img
-                  src={`${base}${src}`}
-                  alt={alt}
-                  style={{ height }}
-                  className="object-contain w-auto"
-                  draggable={false}
-                />
+                {isQris && <QrisStripes />}
+                {!isQris && (
+                  <div
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ background: accent }}
+                  />
+                )}
+                <span
+                  className="font-black text-sm tracking-wider leading-none"
+                  style={{ color: accent }}
+                >
+                  {name}
+                </span>
               </div>
             ))}
           </div>
