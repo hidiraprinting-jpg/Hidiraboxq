@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { MessageCircle } from "lucide-react";
 import { ProductCard, type ProductProps } from "../ui/product-card";
 import { CustomGiftCard } from "../ui/custom-gift-card";
 
@@ -69,6 +70,65 @@ export function ProductGrid() {
             </motion.div>
           ))}
         </div>
+
+        {/* Idul Fitri Promo Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-8 rounded-2xl overflow-hidden relative"
+          style={{ background: "linear-gradient(135deg, #0d3324 0%, #1a5c3a 45%, #0f3d28 100%)" }}
+        >
+          {/* Top gold line */}
+          <div className="h-1 w-full" style={{ background: "linear-gradient(90deg, #b8972a, #f0d060, #b8972a)" }} />
+
+          {/* Decorative orbs */}
+          <div className="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10 pointer-events-none"
+            style={{ background: "radial-gradient(circle, #f0d060, transparent 70%)", transform: "translate(30%, -30%)" }} />
+          <div className="absolute bottom-0 left-0 w-48 h-48 rounded-full opacity-10 pointer-events-none"
+            style={{ background: "radial-gradient(circle, #f0d060, transparent 70%)", transform: "translate(-30%, 30%)" }} />
+
+          <div className="relative px-6 py-8 sm:px-10 sm:py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            {/* Text content */}
+            <div className="text-center sm:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-3"
+                style={{ background: "rgba(240,208,96,0.15)", color: "#f0d060", border: "1px solid rgba(240,208,96,0.3)" }}
+              >
+                🌙 Promo Khusus
+              </div>
+              <h3 className="text-xl sm:text-2xl font-display font-bold mb-2 leading-snug"
+                style={{ color: "#f0d060" }}
+              >
+                Promo Khusus Ramadhan &amp; Idul Fitri
+              </h3>
+              <p className="text-sm sm:text-base max-w-lg"
+                style={{ color: "rgba(255,255,255,0.80)" }}
+              >
+                Pesan hardbox eksklusif untuk hampers kamu sekarang dan dapatkan harga spesial!
+              </p>
+            </div>
+
+            {/* CTA Button */}
+            <a
+              href="https://wa.me/6283844148293?text=Halo%20Hidirabox%2C%20saya%20mau%20cek%20katalog%20Idul%20Fitri%20%F0%9F%8C%99"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 flex items-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-sm whitespace-nowrap transition-all hover:scale-[1.03] active:scale-[0.97] shadow-lg"
+              style={{
+                background: "linear-gradient(135deg, #25d366, #1da851)",
+                color: "white",
+                boxShadow: "0 4px 20px rgba(37,211,102,0.30)"
+              }}
+            >
+              <MessageCircle className="w-5 h-5" />
+              Cek Katalog Idul Fitri
+            </a>
+          </div>
+
+          {/* Bottom gold line */}
+          <div className="h-1 w-full" style={{ background: "linear-gradient(90deg, #b8972a, #f0d060, #b8972a)" }} />
+        </motion.div>
 
         {/* Custom Gift Box with integrated order form */}
         <CustomGiftCard {...customBox} />
