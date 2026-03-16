@@ -3,10 +3,12 @@ import { Hero } from "@/components/sections/hero";
 import { ProductGrid } from "@/components/sections/product-grid";
 import { Features } from "@/components/sections/features";
 import { Footer } from "@/components/layout/footer";
+import { PromoPopup } from "@/components/ui/promo-popup";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
+      <PromoPopup />
       <Navbar />
       
       <main>
